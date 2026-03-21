@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Project Underground premium shop for Discord and Minecraft memberships, upgrades, and supporter products.">
+  <title>Project Underground | Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../sidebar-nav.css">
+  <link rel="stylesheet" href="../shop-ui.css">
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+</head>
+<body>
+  <div id="particles"></div>
+  <div class="gradient-overlay"></div>
+  <div class="noise-overlay"></div>
+
+  <header class="site-header">
+    <nav class="main-nav">
+      <div class="brand-wrap">
+        <p class="status-pill">PREMIUM ACCESS PORTAL</p>
+        <a href="index.html" class="brand-title">
+          <img src="../Images/logo.png" alt="Project Underground logo" class="site-logo">
+          <span>PROJECT UNDERGROUND</span>
+        </a>
+      </div>
+
+      <button class="hamburger" aria-label="Open navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="#packages" class="nav-link active">Packages</a>
+        <a href="#notes" class="nav-link">Notes</a>
+        <a href="tos.html" class="nav-link">TOS</a>
+        <a href="policy.html" class="nav-link">Policy</a>
+        <a href="buying.html" class="nav-link">Refunds</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section hero-section reveal">
+      <p class="eyebrow">DISCORD PERKS // MINECRAFT RANKS // SUPPORTER TIERS</p>
+      <h1 class="hero-title glitch-target" data-text="UNDERGROUND SHOP">UNDERGROUND SHOP</h1>
+      <p class="hero-subtitle">
+        Filter packages client-side, preview perks, and wire payments later—this UI is front-end only with no checkout backend.
+      </p>
+      <div class="hero-actions">
+        <a href="https://discord.gg/projectunderground" target="_blank" rel="noreferrer" class="btn btn-primary">Join Discord</a>
+        <a href="#packages" class="btn">See Packages</a>
+      </div>
+    </section>
+
+    <section id="packages" class="section reveal">
+      <h2>Premium Packages</h2>
+      <p class="lead-copy">Tabs filter the grid instantly. “Buy” actions are placeholders until you connect a processor.</p>
+
+      <div class="shop-ui-wrap" data-pu-shop-ui>
+        <div class="shop-ui-tabs" role="tablist" aria-label="Package categories">
+          <button type="button" class="shop-ui-tab shop-ui-tab-active" data-filter="all" aria-selected="true">All</button>
+          <button type="button" class="shop-ui-tab" data-filter="discord" aria-selected="false">Discord</button>
+          <button type="button" class="shop-ui-tab" data-filter="minecraft" aria-selected="false">Minecraft</button>
+          <button type="button" class="shop-ui-tab" data-filter="support" aria-selected="false">Support</button>
+        </div>
+
+        <div class="shop-ui-grid">
+          <article class="card shop-ui-card stagger" data-shop-category="discord">
+            <span class="shop-ui-badge">Discord</span>
+            <h3>VIP styling pack</h3>
+            <p>Role gradients, premium channel access, and event priority inside the main hub.</p>
+            <a class="btn" href="#">Buy now</a>
+          </article>
+          <article class="card shop-ui-card stagger" data-shop-category="discord">
+            <span class="shop-ui-badge">Discord</span>
+            <h3>Booster lounge</h3>
+            <p>Recognition layer for Nitro boosters with cosmetic flair and lounge threads.</p>
+            <a class="btn" href="#">Buy now</a>
+          </article>
+          <article class="card shop-ui-card stagger" data-shop-category="minecraft">
+            <span class="shop-ui-badge">Minecraft</span>
+            <h3>Elite rank line</h3>
+            <p>In-game prefix, queue priority, and cosmetic kit slots tuned for your season rules.</p>
+            <a class="btn" href="#">Buy now</a>
+          </article>
+          <article class="card shop-ui-card stagger" data-shop-category="minecraft">
+            <span class="shop-ui-badge">Minecraft</span>
+            <h3>Realm crate bundle</h3>
+            <p>Timed cosmetics and utility keys that respect your economy safeguards.</p>
+            <button class="btn" type="button">Coming soon</button>
+          </article>
+          <article class="card shop-ui-card stagger" data-shop-category="support">
+            <span class="shop-ui-badge">Support</span>
+            <h3>Creator patron tier</h3>
+            <p>Early previews, changelog calls, and supporter flair across Discord + site.</p>
+            <button class="btn" type="button">Notify me</button>
+          </article>
+          <article class="card shop-ui-card stagger" data-shop-category="support">
+            <span class="shop-ui-badge">Support</span>
+            <h3>Studio sponsorship</h3>
+            <p>Reserved for collaborations—swap this card with real terms when you onboard partners.</p>
+            <a class="btn" href="#">Apply</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="notes" class="section reveal">
+      <h2>Purchase Notes</h2>
+      <p>
+        Package delivery is tied to account verification and moderation-safe payment checks. Processing time may vary based on payment confirmation and anti-abuse review systems.
+      </p>
+      <p>
+        All premium purchases are governed by our legal pages. Review terms before payment so you understand eligibility, access scope, and refund boundaries.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand-col">
+        <div class="footer-icon">
+          <img src="../Images/logo.png" alt="Project Underground logo" class="footer-logo">
+        </div>
+        <p class="footer-caption">Copyright © 2026 Project Underground. All rights reserved.</p>
+      </div>
+      <div class="footer-link-col">
+        <h4>Shop</h4>
+        <a href="#packages">Packages</a>
+        <a href="#notes">Purchase Notes</a>
+        <a href="discord.html">Discord Hub</a>
+      </div>
+      <div class="footer-link-col">
+        <h4>Legal</h4>
+        <a href="tos.html">Terms of Service</a>
+        <a href="policy.html">Privacy Policy</a>
+        <a href="buying.html">Refund Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom-row">
+      <p class="footer-main">PROJECT UNDERGROUND</p>
+      <p class="footer-sub">Premium systems built for long-term members.</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script src="../sidebar-nav.js"></script>
+  <script src="../shop-ui.js"></script>
+</body>
+</html>

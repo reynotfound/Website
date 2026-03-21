@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Project Underground is a futuristic Discord + Minecraft hub with immersive visuals, community systems, and premium perks.">
+  <meta name="description" content="Project Underground is a futuristic multi-platform hub with immersive visuals, community systems, and premium perks.">
   <title>Project Underground | Futuristic Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../sidebar-nav.css">
   <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
 </head>
 <body>
@@ -19,9 +20,9 @@
   <header class="site-header">
     <nav class="main-nav">
       <div class="brand-wrap">
-        <p class="status-pill">LIVE: DISCORD + MINECRAFT HUB</p>
+        <p class="status-pill">MULTI-PLATFORM HUB</p>
         <a href="#home" class="brand-title">
-          <img src="logo.png" alt="Project Underground logo" class="site-logo">
+          <img src="../Images/logo.png" alt="Project Underground logo" class="site-logo">
           <span>PROJECT UNDERGROUND</span>
         </a>
       </div>
@@ -35,7 +36,6 @@
         <a href="#about" class="nav-link">About</a>
         <a href="#staff" class="nav-link">Staff</a>
         <a href="shop.html" class="nav-link">Shop</a>
-        <a href="#minecraft" class="nav-link">Minecraft</a>
         <a href="#contact" class="nav-link">Join</a>
       </div>
     </nav>
@@ -46,10 +46,10 @@
       <p class="eyebrow">FUTURISTIC COMMUNITY // MUSIC ROOTS // GAMING FUTURE</p>
       <h1 class="hero-title glitch-target" data-text="PROJECT UNDERGROUND">PROJECT UNDERGROUND</h1>
       <p class="hero-subtitle typing-line">
-        A next-generation Discord + Minecraft hub built for music culture, competitive energy, creative content, and long-term community progression.
+        A next-generation hub built for music culture, competitive energy, creative content, and long-term community progression across Discord, Minecraft, and more.
       </p>
       <div class="hero-actions">
-        <a href="https://discord.gg/projectunderground" target="_blank" rel="noreferrer" class="btn btn-primary">Join Discord</a>
+        <a href="hub.html" class="btn btn-primary">Explore Hub</a>
         <a href="shop.html" class="btn">View Shop</a>
       </div>
     </section>
@@ -66,7 +66,7 @@
       </p>
       <p>
         The long-term focus is clear: a community where members can grow rank, contribute value, unlock perks, and become part of an ecosystem that rewards consistency.
-        Whether you join for music, Discord events, Minecraft gameplay, or premium progression, Project Underground is designed to keep expanding.
+        Platform-specific details live on dedicated pages—use the edge menu on desktop or the Platforms block in the mobile menu.
       </p>
     </section>
 
@@ -86,39 +86,36 @@
 
     <section id="shop" class="section reveal">
       <h2>Shop</h2>
-      <div class="card-grid shop-grid">
-        <article class="card product-card stagger">
-          <h3>Discord VIP Perks</h3>
-          <p>Unlock special server role styling, exclusive channels, and priority event participation.</p>
-          <a class="btn" href="shop.html">Buy Now</a>
-        </article>
-        <article class="card product-card stagger">
-          <h3>Minecraft Rank Bundle</h3>
-          <p>Get in-game rank upgrades, bonus features, and enhanced status in the Minecraft panel.</p>
-          <a class="btn" href="shop.html">Buy Now</a>
-        </article>
-        <article class="card product-card stagger">
-          <h3>Creator Support Tier</h3>
-          <p>Support the ecosystem and gain access to future premium drops and early feature previews.</p>
-          <button class="btn" type="button">Coming Soon</button>
-        </article>
+      <p class="lead-copy">
+        Premium Discord styling, Minecraft ranks, and supporter tiers are organized in the shop catalog with filters and package notes—no checkout wiring yet, but the layout is ready.
+      </p>
+      <div class="card product-card stagger" style="max-width: 520px;">
+        <h3>Underground catalog</h3>
+        <p>Browse packages, categories, and purchase notes on the dedicated shop page.</p>
+        <a class="btn btn-primary" href="shop.html">Open shop</a>
       </div>
     </section>
 
     <section id="minecraft" class="section reveal">
-      <h2>Minecraft Server Panel</h2>
-      <div class="minecraft-panel card">
+      <h2>Minecraft snapshot</h2>
+      <p class="lead-copy">Live data from the public status API. Full panel, copy IP, and details are on the Minecraft page.</p>
+      <div class="minecraft-panel card" data-pu-mc-live data-mc-host="play.projectunderground.net">
         <div class="mc-row">
           <span class="mc-label">Server Status</span>
-          <span class="mc-value online" id="mcStatus">CHECKING...</span>
+          <span class="mc-value" data-mc-status>…</span>
         </div>
         <div class="mc-row">
           <span class="mc-label">Version</span>
-          <span class="mc-value" id="mcVersion">1.21.11</span>
+          <span class="mc-value" data-mc-version>—</span>
         </div>
         <div class="mc-row">
           <span class="mc-label">Players Online</span>
-          <span class="mc-value" id="playerCount">128</span>
+          <span class="mc-value" data-mc-players>— / —</span>
+        </div>
+        <p class="pu-mc-teaser-note">Server: <span class="mc-host-display" data-mc-host-label>play.projectunderground.net</span></p>
+        <div class="mc-actions">
+          <button type="button" class="btn" data-mc-copy-ip>Copy IP</button>
+          <a href="minecraft.html" class="btn btn-primary">Minecraft hub</a>
         </div>
       </div>
     </section>
@@ -130,8 +127,8 @@
         We are building this for the long run, and early members shape the future direction of the entire hub.
       </p>
       <div class="hero-actions">
-        <a href="https://discord.gg/projectunderground" target="_blank" rel="noreferrer" class="btn btn-primary">Join Discord</a>
-        <a href="shop.html" class="btn">Open Shop Page</a>
+        <a href="discord.html" class="btn btn-primary">Discord hub</a>
+        <a href="shop.html" class="btn">Open Shop</a>
       </div>
     </section>
   </main>
@@ -140,15 +137,17 @@
     <div class="footer-grid">
       <div class="footer-brand-col">
         <div class="footer-icon">
-          <img src="logo.png" alt="Project Underground logo" class="footer-logo">
+          <img src="../Images/logo.png" alt="Project Underground logo" class="footer-logo">
         </div>
         <p class="footer-caption">Copyright © 2026 Project Underground. All rights reserved.</p>
       </div>
       <div class="footer-link-col">
-        <h4>Hub</h4>
-        <a href="https://discord.gg/projectunderground" target="_blank" rel="noreferrer">Discord Invite</a>
-        <a href="#minecraft">Minecraft Panel</a>
-        <a href="shop.html">Premium Shop</a>
+        <h4>Platforms</h4>
+        <a href="hub.html">Hub</a>
+        <a href="discord.html">Discord</a>
+        <a href="minecraft.html">Minecraft</a>
+        <a href="pugame.html">PU Game</a>
+        <a href="roblox.html">Roblox</a>
       </div>
       <div class="footer-link-col">
         <h4>Legal</h4>
@@ -163,6 +162,8 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="../script.js"></script>
+  <script src="../sidebar-nav.js"></script>
+  <script src="../minecraft-status.js"></script>
 </body>
 </html>
