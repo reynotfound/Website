@@ -2,7 +2,7 @@
  * Live Minecraft server status via mcsrvstat.us — copy IP + optional count animation.
  */
 (function () {
-  const DEFAULT_HOST = "play.projectunderground.net";
+  const DEFAULT_HOST = "projectunderground.falixsrv.me";
 
   function parseCount(text) {
     const m = String(text).match(/(\d+)\s*\/\s*(\d+|\?)/);

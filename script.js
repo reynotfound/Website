@@ -58,8 +58,16 @@ function initInPageHashScroll() {
       if (!target) return;
 
       const here = new URL(window.location.href);
+      const logicalPageKey = (pathname) => {
+        const clean = (pathname || "").replace(/\/+$/, "").toLowerCase() || "/";
+        let seg = clean.split("/").pop() || "";
+        if (!seg || seg === "index.html") return "hub";
+        if (seg.endsWith(".html")) seg = seg.slice(0, -5);
+        if (seg === "index") return "hub";
+        return seg;
+      };
       const samePage =
-        url.pathname === here.pathname &&
+        logicalPageKey(url.pathname) === logicalPageKey(here.pathname) &&
         url.search === here.search;
 
       if (!samePage) return;
@@ -91,6 +99,7 @@ function initActiveSectionHighlight() {
         if (!id) return;
         navLinks.forEach((link) => {
           const href = link.getAttribute("href") || "";
+          if (!href.startsWith("#")) return;
           const match = href === `#${id}`;
           link.classList.toggle("active", match);
         });
@@ -121,7 +130,9 @@ function initRevealAnimations() {
     (entries, io) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        const siblings = [...entry.target.parentElement.querySelectorAll(".stagger")];
+        const parent = entry.target.parentElement;
+        if (!parent) return;
+        const siblings = [...parent.querySelectorAll(".stagger")];
         siblings.forEach((el, index) => {
           setTimeout(() => el.classList.add("visible"), index * 120);
         });
@@ -147,6 +158,7 @@ function initTypingAnimation() {
   if (!typingLine) return;
   const fullText = typingLine.textContent.trim();
   typingLine.textContent = "";
+  if (!fullText.length) return;
   let index = 0;
   const timer = setInterval(() => {
     typingLine.textContent += fullText[index];
@@ -162,48 +174,65 @@ function initTypingAnimation() {
 
 function initParticlesBackground() {
   if (typeof tsParticles === "undefined") return;
-  tsParticles.load("particles", {
-    background: { color: "transparent" },
-    particles: {
-      number: { value: 90, density: { enable: true, area: 900 } },
-      color: { value: ["#00f5ff", "#8d4bff"] },
-      links: {
-        enable: true,
-        distance: 140,
-        color: "#8d4bff",
-        opacity: 0.24,
-        width: 1
+  if (!document.getElementById("particles")) return;
+  try {
+    tsParticles.load("particles", {
+      background: { color: "transparent" },
+      particles: {
+        number: { value: 90, density: { enable: true, area: 900 } },
+        color: { value: ["#00f5ff", "#8d4bff"] },
+        links: {
+          enable: true,
+          distance: 140,
+          color: "#8d4bff",
+          opacity: 0.24,
+          width: 1
+        },
+        move: { enable: true, speed: 0.7, outModes: "out" },
+        opacity: { value: 0.6 },
+        size: { value: { min: 1, max: 2.8 } }
       },
-      move: { enable: true, speed: 0.7, outModes: "out" },
-      opacity: { value: 0.6 },
-      size: { value: { min: 1, max: 2.8 } }
-    },
-    interactivity: {
-      events: {
-        onHover: { enable: true, mode: "grab" },
-        onClick: { enable: true, mode: "push" }
+      interactivity: {
+        events: {
+          onHover: { enable: true, mode: "grab" },
+          onClick: { enable: true, mode: "push" }
+        },
+        modes: {
+          grab: { distance: 150, links: { opacity: 0.45 } },
+          push: { quantity: 2 }
+        }
       },
-      modes: {
-        grab: { distance: 150, links: { opacity: 0.45 } },
-        push: { quantity: 2 }
-      }
-    },
-    detectRetina: true
-  });
+      detectRetina: true
+    });
+  } catch (err) {
+    console.warn("[particles]", err);
+  }
 }
 
 function teamImageBase() {
-  const p = window.location.pathname || "";
-  return p.includes("/pages/") || /pages\//i.test(p) ? "../Images/team/" : "Images/team/";
+  if (window.location.protocol === "file:") {
+    const p = window.location.pathname.replace(/\\/g, "/") || "";
+    if (p.includes("/pages/") || /pages\//i.test(p)) return "../Images/team/";
+    return "Images/team/";
+  }
+  return "/Images/team/";
 }
 
-initHamburger();
-initInPageHashScroll();
-initActiveSectionHighlight();
-initRevealAnimations();
-initTitleGlitch();
-initTypingAnimation();
-initParticlesBackground();
+function safeRun(name, fn) {
+  try {
+    fn();
+  } catch (err) {
+    console.error(`[${name}]`, err);
+  }
+}
+
+safeRun("hamburger", initHamburger);
+safeRun("hash-scroll", initInPageHashScroll);
+safeRun("section-highlight", initActiveSectionHighlight);
+safeRun("reveal", initRevealAnimations);
+safeRun("glitch", initTitleGlitch);
+safeRun("typing", initTypingAnimation);
+safeRun("particles", initParticlesBackground);
 
 function initTeamCarousel() {
   const staffMembers = [
@@ -303,4 +332,4 @@ function initTeamCarousel() {
   }
 }
 
-initTeamCarousel();
+safeRun("team-carousel", initTeamCarousel);

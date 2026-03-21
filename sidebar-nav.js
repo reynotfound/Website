@@ -1,21 +1,54 @@
 /**
  * Injects hover sidebar (desktop) and platform hub links into #navLinks (mobile).
- * Expects pages under /pages/ with sibling hrefs like hub.html.
+ * Uses root-relative hrefs (e.g. /hub.html) so links work on Vercel and from any path.
  */
 (function () {
   const LINKS = [
-    { href: "hub.html", label: "Hub", icon: "◆" },
-    { href: "discord.html", label: "Discord", icon: "💬" },
-    { href: "minecraft.html", label: "Minecraft", icon: "⛏" },
-    { href: "pugame.html", label: "PU Game", icon: "🎮" },
-    { href: "roblox.html", label: "Roblox", icon: "◉" },
+    { href: "/hub.html", label: "Hub", icon: "◆" },
+    { href: "/discord.html", label: "Discord", icon: "💬" },
+    { href: "/minecraft.html", label: "Minecraft", icon: "⛏" },
+    { href: "/pugame.html", label: "PU Game", icon: "🎮" },
+    { href: "/roblox.html", label: "Roblox", icon: "◉" },
+    { href: "/buying.html", label: "Purchase Policy", icon: "🧾" },
   ];
 
   function currentPageFilename() {
-    const path = window.location.pathname || "";
+    const path = (window.location.pathname || "").replace(/\/+$/, "");
     let last = path.split("/").pop() || "";
-    if (!last || !last.includes(".")) last = "index.html";
-    return last;
+    if (last.includes(".")) return last.toLowerCase();
+
+    const slug = last.toLowerCase();
+    const slugToFile = {
+      hub: "hub.html",
+      minecraft: "minecraft.html",
+      discord: "discord.html",
+      roblox: "roblox.html",
+      pugame: "pugame.html",
+      shop: "shop.html",
+      tos: "tos.html",
+      policy: "policy.html",
+      buying: "buying.html",
+    };
+    if (slug && slugToFile[slug]) return slugToFile[slug];
+
+    if (!slug) return "index.html";
+    return "index.html";
+  }
+
+  // Sidebar is shown on all pages.
+  function skipPlatformSidebar() {
+    return false;
+  }
+
+  function linkTargetName(href) {
+    return href.replace(/^\//, "").split("?")[0] || "";
+  }
+
+  function isActiveHubLink(entry, file) {
+    const target = linkTargetName(entry.href);
+    if (file === target) return true;
+    if (target === "hub.html" && (file === "" || file === "index.html")) return true;
+    return false;
   }
 
   function buildSideLink(entry) {
@@ -23,7 +56,7 @@
     a.href = entry.href;
     a.className = "pu-side-link";
     const file = currentPageFilename();
-    if (file === entry.href || (entry.href === "hub.html" && (file === "" || file === "index.html"))) {
+    if (isActiveHubLink(entry, file)) {
       a.setAttribute("aria-current", "page");
     }
     const icon = document.createElement("span");
@@ -56,12 +89,12 @@
     panel.className = "pu-sidebar-panel";
     const label = document.createElement("p");
     label.className = "pu-sidebar-label";
-    label.textContent = "Platforms";
+    label.textContent = "Jump";
     panel.appendChild(label);
     LINKS.forEach((entry) => panel.appendChild(buildSideLink(entry)));
 
     dock.append(tab, panel);
-    document.body.insertBefore(dock, document.body.firstChild);
+    document.body.appendChild(dock);
   }
 
   function mountMobileHub() {
@@ -72,7 +105,7 @@
     block.className = "pu-hub-block";
     const title = document.createElement("p");
     title.className = "pu-hub-block-title";
-    title.textContent = "Platforms";
+    title.textContent = "Jump";
     block.appendChild(title);
 
     const file = currentPageFilename();
@@ -80,7 +113,7 @@
       const a = document.createElement("a");
       a.href = entry.href;
       a.className = "pu-hub-link";
-      if (file === entry.href || (entry.href === "hub.html" && (file === "" || file === "index.html"))) {
+      if (isActiveHubLink(entry, file)) {
         a.setAttribute("aria-current", "page");
       }
       const icon = document.createElement("span");
@@ -96,13 +129,18 @@
     navLinks.insertBefore(block, navLinks.firstChild);
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => {
+  function boot() {
+    try {
       mountSidebar();
       mountMobileHub();
-    });
+    } catch (err) {
+      console.error("[sidebar-nav]", err);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
   } else {
-    mountSidebar();
-    mountMobileHub();
+    boot();
   }
 })();

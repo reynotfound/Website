@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Project Underground PU Game — updates and links.">
+  <meta name="description" content="Project Underground PU Game — coming soon.">
   <title>Project Underground | PU Game</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="../sidebar-nav.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/sidebar-nav.css">
   <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
 </head>
 <body>
@@ -20,9 +20,9 @@
   <header class="site-header">
     <nav class="main-nav">
       <div class="brand-wrap">
-        <p class="status-pill">PU GAME LAYER</p>
-        <a href="index.html" class="brand-title">
-          <img src="../Images/logo.png" alt="Project Underground logo" class="site-logo">
+        <p class="status-pill">PU GAME · COMING SOON</p>
+        <a href="/hub.html" class="brand-title">
+          <img src="/Images/logo.png" alt="Project Underground logo" class="site-logo">
           <span>PROJECT UNDERGROUND</span>
         </a>
       </div>
@@ -32,42 +32,41 @@
       </button>
 
       <div class="nav-links" id="navLinks">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="discord.html" class="nav-link">Discord</a>
-        <a href="minecraft.html" class="nav-link">Minecraft</a>
-        <a href="roblox.html" class="nav-link">Roblox</a>
-        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="#pu-coming" class="nav-link active">Coming soon</a>
+        <a href="#pu-elsewhere" class="nav-link">Play elsewhere</a>
       </div>
     </nav>
   </header>
 
   <main>
-    <section class="section hero-section reveal">
-      <p class="eyebrow">EXPERIMENTS // MODES // SEASONS</p>
-      <h1 class="hero-title glitch-target" data-text="PU GAME">PU GAME</h1>
-      <p class="hero-subtitle">
-        This slot is reserved for Project Underground’s standalone or integrated game experiences. Drop patch notes, download links, or season roadmaps here when you are ready—layout and navigation are already wired.
+    <section id="pu-coming" class="section reveal pu-section">
+      <p class="eyebrow">IN DEVELOPMENT</p>
+      <h1 class="hero-title" style="font-size: clamp(1.8rem, 5vw, 3rem);">PU Game</h1>
+      <p class="lead-copy" style="font-size: clamp(1.1rem, 2.5vw, 1.35rem); color: var(--text-main);">
+        <strong>Coming soon.</strong> We are building a dedicated PU Game experience—roadmap, builds, and launch details will land here when we are ready to show more.
+      </p>
+      <p class="lead-copy">
+        Until then, join the conversation on Discord, play on Minecraft, and check Roblox for side experiences. This page will update with trailers, patch notes, and download or store links.
       </p>
       <div class="hero-actions">
-        <a href="hub.html" class="btn btn-primary">Hub</a>
-        <a href="https://discord.gg/projectunderground" target="_blank" rel="noreferrer" class="btn">Discord</a>
+        <a href="/discord.html" class="btn btn-primary">Discord</a>
+        <a href="/hub.html" class="btn">Back to hub</a>
       </div>
     </section>
 
-    <section class="section reveal">
-      <h2>Roadmap placeholder</h2>
-      <div class="card-grid">
-        <article class="card stagger">
-          <h3>Season structure</h3>
-          <p>Outline ranks, ladders, and reward cadence for your competitive or casual seasons.</p>
+    <section id="pu-elsewhere" class="section reveal pu-section">
+      <h2>Where to play today</h2>
+      <p class="lead-copy">Other Project Underground spaces stay active while PU Game is in development.</p>
+      <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+        <article class="card">
+          <h3>Minecraft</h3>
+          <p style="margin: 0 0 12px; color: var(--text-soft); font-family: Rajdhani, sans-serif;">Java server, live status, and rules on the Minecraft page.</p>
+          <a class="btn btn-primary" href="/minecraft.html">Minecraft</a>
         </article>
-        <article class="card stagger">
-          <h3>Patch feed</h3>
-          <p>Link to changelogs or embed a lightweight updates list for your players.</p>
-        </article>
-        <article class="card stagger">
-          <h3>Support</h3>
-          <p>Route bug reports through Discord tickets to keep signal high and noise low.</p>
+        <article class="card">
+          <h3>Roblox</h3>
+          <p style="margin: 0 0 12px; color: var(--text-soft); font-family: Rajdhani, sans-serif;">Group and featured places when you publish them.</p>
+          <a class="btn" href="/roblox.html">Roblox</a>
         </article>
       </div>
     </section>
@@ -77,32 +76,33 @@
     <div class="footer-grid">
       <div class="footer-brand-col">
         <div class="footer-icon">
-          <img src="../Images/logo.png" alt="Project Underground logo" class="footer-logo">
+          <img src="/Images/logo.png" alt="Project Underground logo" class="footer-logo">
         </div>
         <p class="footer-caption">Copyright © 2026 Project Underground. All rights reserved.</p>
       </div>
       <div class="footer-link-col">
         <h4>Platforms</h4>
-        <a href="hub.html">Hub</a>
-        <a href="discord.html">Discord</a>
-        <a href="index.html#minecraft">Minecraft</a>
-        <a href="pugame.html">PU Game</a>
-        <a href="roblox.html">Roblox</a>
+        <a href="/hub.html">Hub</a>
+        <a href="/discord.html">Discord</a>
+        <a href="/minecraft.html">Minecraft</a>
+        <a href="/pugame.html">PU Game</a>
+        <a href="/roblox.html">Roblox</a>
+        <a href="/shop.html">Shop</a>
       </div>
       <div class="footer-link-col">
         <h4>Legal</h4>
-        <a href="tos.html">Terms of Service</a>
-        <a href="policy.html">Privacy Policy</a>
-        <a href="buying.html">Refund Policy</a>
+        <a href="/tos.html">Terms of Service</a>
+        <a href="/policy.html">Privacy Policy</a>
+        <a href="/buying.html">Purchase Policy</a>
       </div>
     </div>
     <div class="footer-bottom-row">
       <p class="footer-main">PROJECT UNDERGROUND</p>
-      <p class="footer-sub">Play underground.</p>
+      <p class="footer-sub">Good things take time.</p>
     </div>
   </footer>
 
-  <script src="../script.js"></script>
-  <script src="../sidebar-nav.js"></script>
+  <script src="/script.js"></script>
+  <script src="/sidebar-nav.js"></script>
 </body>
 </html>

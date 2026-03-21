@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Project Underground hub — community identity, progression, and cross-platform presence.">
+  <meta name="description" content="Project Underground — mission, identity, and staff.">
   <title>Project Underground | Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="../sidebar-nav.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/sidebar-nav.css">
   <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
 </head>
-<body>
+<body class="hub-landing">
   <div id="particles"></div>
   <div class="gradient-overlay"></div>
   <div class="noise-overlay"></div>
@@ -20,9 +20,9 @@
   <header class="site-header">
     <nav class="main-nav">
       <div class="brand-wrap">
-        <p class="status-pill">COMMUNITY HUB</p>
-        <a href="index.html" class="brand-title">
-          <img src="../Images/logo.png" alt="Project Underground logo" class="site-logo">
+        <p class="status-pill">PROJECT UNDERGROUND · HUB</p>
+        <a href="#home" class="brand-title">
+          <img src="/Images/logo.png" alt="Project Underground logo" class="site-logo">
           <span>PROJECT UNDERGROUND</span>
         </a>
       </div>
@@ -32,47 +32,112 @@
       </button>
 
       <div class="nav-links" id="navLinks">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="index.html#about" class="nav-link">About</a>
-        <a href="index.html#staff" class="nav-link">Staff</a>
-        <a href="shop.html" class="nav-link">Shop</a>
-        <a href="index.html#contact" class="nav-link">Join</a>
+        <a href="#home" class="nav-link active">Statement</a>
+        <a href="#platforms" class="nav-link">Platforms</a>
+        <a href="#values" class="nav-link">Values</a>
+        <a href="#join" class="nav-link">Join</a>
+        <a href="#staff" class="nav-link">Staff</a>
       </div>
     </nav>
   </header>
 
   <main>
-    <section class="section hero-section reveal">
-      <p class="eyebrow">IDENTITY // PROGRESSION // PRESENCE</p>
-      <h1 class="hero-title glitch-target" data-text="UNDERGROUND HUB">UNDERGROUND HUB</h1>
-      <p class="hero-subtitle">
-        The hub layer is where culture, rank progression, and cross-platform identity meet. Discord events, Minecraft play, PU Game updates, and Roblox hangouts all plug into the same community standards.
+    <section id="home" class="section hero-section reveal pu-section" aria-labelledby="hub-hero-title">
+      <p class="eyebrow">STATEMENT · IDENTITY · COMMUNITY</p>
+      <h1 id="hub-hero-title" class="hero-title glitch-target" data-text="PROJECT UNDERGROUND">PROJECT UNDERGROUND</h1>
+      <p class="hero-subtitle typing-line">
+        We exist to build a long-term home for music culture, fair play, and honest progression—online and in-game.
       </p>
+      <div class="pu-statement">
+        <p>
+          <strong>Our statement.</strong> Project Underground is not a disposable banner or a one-season hype train. We are a curated hub where members earn trust, staff hold the line on quality, and every system we ship—Discord, Minecraft, and what comes next—serves the same promise: respect the craft, protect the room, and grow together. What happens here is intentional. You belong when you show up with energy and follow-through.
+        </p>
       <div class="hero-actions">
-        <a href="index.html" class="btn">Back to home</a>
-        <a href="shop.html" class="btn btn-primary">Premium shop</a>
       </div>
     </section>
 
-    <section class="section reveal">
-      <h2>What lives here</h2>
+    <section id="platforms" class="section reveal pu-section" aria-labelledby="platforms-heading">
+      <h2 id="platforms-heading">Where we operate</h2>
       <p class="lead-copy">
-        This page is the high-level home for Project Underground as a brand and ecosystem—not a duplicate of Discord invites or server IP panels.
-        Use the platform links in the sidebar (desktop) or mobile menu to jump straight into Discord, Minecraft, PU Game, or Roblox.
+        Each space has its own rhythm, but the same standards: clear rules, fair moderation, and room for people who put in the work. Pick a lane below—the hub stays the spine that ties it together.
       </p>
-      <div class="card-grid" style="margin-top: 18px;">
-        <article class="card stagger">
-          <h3>Culture first</h3>
-          <p>Music roots, fair moderation, and long-term trust define how the hub scales.</p>
+      <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+        <article class="card">
+          <h3>Discord</h3>
+          <p style="margin: 0 0 12px; color: var(--text-soft); font-family: Rajdhani, sans-serif; font-size: 1.05rem; line-height: 1.55;">
+            Voice, events, announcements, and support. Roles and channels are documented on the Discord page so newcomers know where to read rules, grab roles, and find Minecraft chat without guessing.
+          </p>
+          <a class="btn btn-primary" href="/discord.html">Discord hub</a>
         </article>
-        <article class="card stagger">
-          <h3>Linked progression</h3>
-          <p>Ranks and perks are designed to feel cohesive whether you are in voice chat or in-game.</p>
+        <article class="card">
+          <h3>Minecraft</h3>
+          <p style="margin: 0 0 12px; color: var(--text-soft); font-family: Rajdhani, sans-serif; font-size: 1.05rem; line-height: 1.55;">
+            Java server status, IP copy, features, and rules teaser live on one page. Ranks and packages link out to the shop so purchases stay in one funnel while gameplay info stays on Minecraft.
+          </p>
+          <a class="btn btn-primary" href="/minecraft.html">Server &amp; status</a>
         </article>
-        <article class="card stagger">
-          <h3>Transparent growth</h3>
-          <p>Policies, refunds, and shop notes stay published so members always know the rules.</p>
+        <article class="card">
+          <h3>PU Game &amp; Roblox</h3>
+          <p style="margin: 0 0 12px; color: var(--text-soft); font-family: Rajdhani, sans-serif; font-size: 1.05rem; line-height: 1.55;">
+            Side experiences and group links expand the brand without diluting the core. Roadmaps and featured places will grow here as those channels mature.
+          </p>
+          <a class="btn" href="/pugame.html">PU Game</a>
+          <a class="btn" href="/roblox.html" style="margin-left: 8px;">Roblox</a>
         </article>
+      </div>
+    </section>
+
+    <section id="values" class="section reveal pu-section" aria-labelledby="values-heading">
+      <h2 id="values-heading">What we optimize for</h2>
+      <div class="pu-split">
+        <div class="pu-split-copy">
+          <h3>Long-term culture</h3>
+          <p>
+            Short spikes of attention are easy; reputations that last years are not. We design systems—staff structure, shop transparency, and in-game rules—so members can invest time without worrying the floor will drop out next season.
+          </p>
+        </div>
+        <div class="pu-split-copy">
+          <h3>Fair play &amp; clarity</h3>
+          <p>
+            Rules are published, enforcement is consistent, and escalations have a path. Whether you are in Discord, on the server, or buying a rank, you should know what you are getting and what behavior is expected.
+          </p>
+        </div>
+      </div>
+      <div class="pu-split pu-split--reverse" style="margin-top: 8px;">
+        <div class="pu-split-copy">
+          <h3>Community voice</h3>
+          <p>
+            Suggestions, introductions, and staff visibility keep the room from feeling like a billboard. Representatives and event hosts exist so feedback actually reaches people who can act on it.
+          </p>
+        </div>
+        <div class="pu-split-copy">
+          <h3>Shop honesty</h3>
+          <p>
+            Purchases are optional cosmetics and perks where applicable—not bait-and-switch. Legal pages spell out terms, privacy, and refunds; the shop UI groups Discord and Minecraft products so you buy the right thing for the right platform.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="join" class="section reveal pu-section" aria-labelledby="join-heading">
+      <h2 id="join-heading">How to plug in</h2>
+      <ol class="pu-join-steps" style="max-width: 720px; margin: 0; padding-left: 1.25rem; font-family: Rajdhani, sans-serif; font-size: 1.12rem; line-height: 1.7; color: var(--text-soft);">
+        <li style="margin-bottom: 10px;"><strong style="color: var(--text-main);">Join Discord first.</strong> Read <a href="/discord.html" style="color: var(--cyan);">#rules</a> and announcements; that is where wipes, events, and support tickets are coordinated.</li>
+        <li style="margin-bottom: 10px;"><strong style="color: var(--text-main);">Connect Minecraft.</strong> Use the address and version on the <a href="/minecraft.html" style="color: var(--cyan);">Minecraft page</a>; copy the IP from the live status block when you are ready.</li>
+        <li style="margin-bottom: 10px;"><strong style="color: var(--text-main);">Optional ranks.</strong> Browse <a href="/shop.html" style="color: var(--cyan);">packages</a> when you want to support the server—everything Minecraft-related is linked from the server page so you do not land in the wrong section.</li>
+        <li><strong style="color: var(--text-main);">Meet the team.</strong> Scroll to <a href="#staff" style="color: var(--cyan);">staff</a> below to see who keeps standards high and events on the calendar.</li>
+      </ol>
+    </section>
+
+    <section id="staff" class="section reveal pu-section" aria-labelledby="staff-heading">
+      <h2 id="staff-heading">Staff Team</h2>
+      <p class="lead-copy">The people who keep standards high, events moving, and support honest. Use the arrows to browse in groups of three.</p>
+      <div class="staff-carousel">
+        <button class="team-arrow" id="teamPrev" aria-label="Show previous staff">‹</button>
+        <div class="team-viewport">
+          <div class="team-track" id="teamTrack"></div>
+        </div>
+        <button class="team-arrow" id="teamNext" aria-label="Show next staff">›</button>
       </div>
     </section>
   </main>
@@ -81,32 +146,33 @@
     <div class="footer-grid">
       <div class="footer-brand-col">
         <div class="footer-icon">
-          <img src="../Images/logo.png" alt="Project Underground logo" class="footer-logo">
+          <img src="/Images/logo.png" alt="Project Underground logo" class="footer-logo">
         </div>
         <p class="footer-caption">Copyright © 2026 Project Underground. All rights reserved.</p>
       </div>
       <div class="footer-link-col">
         <h4>Platforms</h4>
-        <a href="hub.html">Hub</a>
-        <a href="discord.html">Discord</a>
-        <a href="index.html#minecraft">Minecraft</a>
-        <a href="pugame.html">PU Game</a>
-        <a href="roblox.html">Roblox</a>
+        <a href="/hub.html">Hub</a>
+        <a href="/discord.html">Discord</a>
+        <a href="/minecraft.html">Minecraft</a>
+        <a href="/pugame.html">PU Game</a>
+        <a href="/roblox.html">Roblox</a>
+        <a href="/shop.html">Shop</a>
       </div>
       <div class="footer-link-col">
         <h4>Legal</h4>
-        <a href="tos.html">Terms of Service</a>
-        <a href="policy.html">Privacy Policy</a>
-        <a href="buying.html">Refund Policy</a>
+        <a href="/tos.html">Terms of Service</a>
+        <a href="/policy.html">Privacy Policy</a>
+        <a href="/buying.html">Purchase Policy</a>
       </div>
     </div>
     <div class="footer-bottom-row">
       <p class="footer-main">PROJECT UNDERGROUND</p>
-      <p class="footer-sub">One hub. Multiple worlds.</p>
+      <p class="footer-sub">Built in the underground. Powered by community progression.</p>
     </div>
   </footer>
 
-  <script src="../script.js"></script>
-  <script src="../sidebar-nav.js"></script>
+  <script src="/script.js"></script>
+  <script src="/sidebar-nav.js"></script>
 </body>
 </html>

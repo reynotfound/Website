@@ -3,10 +3,12 @@
 .pu-sidebar-dock {
   position: fixed;
   left: 0;
-  top: 96px;
-  bottom: 16px;
-  width: 22px;
-  z-index: 75;
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+  width: 18px;
+  max-height: min(68vh, 520px);
+  z-index: 70;
   display: flex;
   align-items: stretch;
   transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
@@ -14,13 +16,14 @@
 
 .pu-sidebar-dock:hover,
 .pu-sidebar-dock:focus-within {
-  width: min(268px, 90vw);
+  width: min(204px, 82vw);
 }
 
 .pu-sidebar-tab {
-  flex: 0 0 22px;
-  width: 22px;
-  border-radius: 0 12px 12px 0;
+  flex: 0 0 18px;
+  width: 18px;
+  min-height: 120px;
+  border-radius: 0 10px 10px 0;
   border: 1px solid rgba(141, 75, 255, 0.45);
   border-left: none;
   background: linear-gradient(180deg, rgba(141, 75, 255, 0.22), rgba(0, 245, 255, 0.08));
@@ -33,9 +36,9 @@
 
 .pu-sidebar-chevron {
   font-family: Orbitron, sans-serif;
-  font-size: 1.1rem;
+  font-size: 0.95rem;
   color: var(--cyan, #00f5ff);
-  text-shadow: 0 0 12px rgba(0, 245, 255, 0.45);
+  text-shadow: 0 0 8px rgba(0, 245, 255, 0.45);
   animation: puChevronPulse 2.2s ease-in-out infinite;
 }
 
@@ -54,9 +57,14 @@
 .pu-sidebar-panel {
   flex: 1;
   min-width: 0;
+  min-height: 0;
   margin-left: 6px;
-  padding: 14px 14px 16px;
-  border-radius: 0 14px 14px 0;
+  padding: 10px 10px 12px;
+  border-radius: 0 12px 12px 0;
+  max-height: min(68vh, 520px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid rgba(141, 75, 255, 0.38);
   background: rgba(8, 8, 14, 0.82);
   backdrop-filter: blur(16px) saturate(1.2);
@@ -65,7 +73,7 @@
     8px 0 40px rgba(0, 0, 0, 0.45),
     0 0 28px rgba(141, 75, 255, 0.12);
   opacity: 0;
-  transform: translateX(-12px);
+  transform: translateX(-8px);
   filter: blur(4px);
   pointer-events: none;
   transition:
@@ -88,10 +96,10 @@
 }
 
 .pu-sidebar-label {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   font-family: Orbitron, sans-serif;
-  font-size: 0.65rem;
-  letter-spacing: 0.2em;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #9ea6c9;
 }
@@ -99,15 +107,15 @@
 .pu-side-link {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 11px 12px;
+  gap: 10px;
+  padding: 11px 10px;
   margin-bottom: 6px;
   border-radius: 10px;
   text-decoration: none;
   color: var(--text-main, #f6f8ff);
   font-family: Orbitron, sans-serif;
   font-size: 0.72rem;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   border: 1px solid rgba(141, 75, 255, 0.22);
   background: rgba(141, 75, 255, 0.08);
@@ -133,13 +141,13 @@
 }
 
 .pu-side-icon {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   display: grid;
   place-items: center;
-  font-size: 1rem;
+  font-size: 0.95rem;
   line-height: 1;
-  border-radius: 8px;
+  border-radius: 6px;
   background: rgba(0, 245, 255, 0.08);
   border: 1px solid rgba(0, 245, 255, 0.25);
   flex-shrink: 0;
@@ -163,12 +171,13 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 12px;
+  padding: 12px 12px;
+  min-height: 44px;
   border-radius: 10px;
   text-decoration: none;
   color: var(--text-main, #f6f8ff);
   font-family: Orbitron, sans-serif;
-  font-size: 0.7rem;
+  font-size: 0.74rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   border: 1px solid rgba(141, 75, 255, 0.28);
@@ -188,8 +197,8 @@
 }
 
 .pu-hub-link .pu-side-icon {
-  width: 26px;
-  height: 26px;
+  width: 30px;
+  height: 30px;
   font-size: 0.95rem;
 }
 
@@ -213,8 +222,9 @@
     max-width: none;
     left: 12px;
     right: 12px;
-    max-height: min(85vh, 640px);
+    max-height: min(88vh, 720px);
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .main-nav {

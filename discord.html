@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Join Project Underground on Discord — widget, invite, and community links.">
+  <meta name="description" content="Project Underground Discord — channels, roles, and how to join.">
   <title>Project Underground | Discord</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="../sidebar-nav.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/sidebar-nav.css">
   <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
 </head>
 <body>
@@ -20,9 +20,9 @@
   <header class="site-header">
     <nav class="main-nav">
       <div class="brand-wrap">
-        <p class="status-pill">DISCORD COMMUNITY</p>
-        <a href="index.html" class="brand-title">
-          <img src="../Images/logo.png" alt="Project Underground logo" class="site-logo">
+        <p class="status-pill">DISCORD · VOICE · EVENTS</p>
+        <a href="/hub.html" class="brand-title">
+          <img src="/Images/logo.png" alt="Project Underground logo" class="site-logo">
           <span>PROJECT UNDERGROUND</span>
         </a>
       </div>
@@ -32,40 +32,122 @@
       </button>
 
       <div class="nav-links" id="navLinks">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="index.html#about" class="nav-link">About</a>
-        <a href="shop.html" class="nav-link">Shop</a>
-        <a href="minecraft.html" class="nav-link">Minecraft</a>
-        <a href="index.html#contact" class="nav-link">Join</a>
+        <a href="/shop.html#packages" class="nav-link nav-link--emphasis">Shop</a>
+        <a href="#discord-intro" class="nav-link active">Overview</a>
+        <a href="#discord-widget" class="nav-link">Live widget</a>
+        <a href="#discord-channels" class="nav-link">Channels</a>
+        <a href="#discord-roles" class="nav-link">Roles</a>
       </div>
     </nav>
   </header>
 
   <main>
-    <section class="section hero-section reveal">
-      <p class="eyebrow">VOICE // EVENTS // ROLES</p>
-      <h1 class="hero-title glitch-target" data-text="DISCORD HQ">DISCORD HQ</h1>
-      <p class="hero-subtitle">
-        Discord is the live layer for Project Underground—events, roles, music sessions, and staff support. Enable the widget in your server settings and paste your server ID into the iframe below.
+    <section id="discord-intro" class="section reveal pu-section">
+      <p class="eyebrow">JOIN THE SERVER</p>
+      <h1 class="hero-title" style="font-size: clamp(1.8rem, 5vw, 3rem);">Discord</h1>
+      <p class="lead-copy">
+        This is where you can view all channels and roles within the server. Browse through the different sections to see what content is available and how everything is organized. You can also check which roles you have and how they affect your access. If you’re not already in the community, you can join the Discord directly from here to unlock full access and start interacting with others.
       </p>
       <div class="hero-actions">
         <a href="https://discord.gg/projectunderground" target="_blank" rel="noreferrer" class="btn btn-primary">Open invite</a>
-        <a href="hub.html" class="btn">Hub overview</a>
+        <a href="/hub.html" class="btn">Back to hub</a>
       </div>
     </section>
 
-    <section class="section reveal">
-      <h2>Server widget</h2>
-      <p class="lead-copy">
-        Replace <code style="color: var(--cyan);">YOUR_SERVER_ID</code> in <code style="color: var(--text-soft);">pages/discord.html</code> with your ID from Discord → Server Settings → Widget (enable the widget first).
-      </p>
+    <section id="discord-widget" class="section reveal pu-section">
+      <h2>Live widget</h2>
       <div class="discord-widget-wrap">
         <iframe
           title="Discord server widget"
-          src="https://discord.com/widget?id=YOUR_SERVER_ID&theme=dark"
-          allowtransparency="true"
+          src="https://discord.com/widget?id=1213724800690815006&amp;theme=dark"
+          width="350"
+          height="500"
+          loading="lazy"
           sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
         ></iframe>
+      </div>
+    </section>
+
+    <section id="discord-channels" class="section reveal pu-section">
+      <h2>Channels &amp; categories</h2>
+      <p class="lead-copy">This is where you can view all channels.</p>
+      <div class="discord-layout-grid">
+        <article class="card discord-list-card">
+          <h3>Information</h3>
+          <ul>
+            <li><strong>#rules</strong> — Server rules and expectations</li>
+            <li><strong>#announcements</strong> — Staff updates and news</li>
+            <li><strong>#faq</strong> — Common questions</li>
+            <li><strong>#links</strong> — Site, Minecraft IP, socials</li>
+          </ul>
+        </article>
+        <article class="card discord-list-card">
+          <h3>Community</h3>
+          <ul>
+            <li><strong>#general</strong> — Main text chat</li>
+            <li><strong>#media</strong> — Clips, art, music shares</li>
+            <li><strong>#suggestions</strong> — Ideas for the hub</li>
+            <li><strong>#introductions</strong> — Say hello</li>
+          </ul>
+        </article>
+        <article class="card discord-list-card">
+          <h3>Voice &amp; events</h3>
+          <ul>
+            <li><strong>Lounge</strong> — Open voice hangout</li>
+            <li><strong>Music room</strong> — Sessions and listening</li>
+            <li><strong>Event stage</strong> — Scheduled community events</li>
+            <li><strong>Staff office</strong> — Support by appointment</li>
+          </ul>
+        </article>
+        <article class="card discord-list-card">
+          <h3>Minecraft &amp; games</h3>
+          <ul>
+            <li><strong>#minecraft-chat</strong> — In-game talk</li>
+            <li><strong>#screenshots</strong> — Builds and moments</li>
+            <li><strong>#lfg</strong> — Looking for group</li>
+            <li><strong>#other-games</strong> — Roblox, PU Game, etc.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="discord-roles" class="section reveal pu-section">
+      <h2>Roles</h2>
+      <p class="lead-copy">This is where you can view all the roles.</p>
+      <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+        <div class="discord-role-tier">
+          <h4>Leadership</h4>
+          <ul>
+            <li><strong>Owner</strong> — Vision, final decisions</li>
+            <li><strong>Co-Owner</strong> — Operations &amp; structure</li>
+            <li><strong>HR</strong> — Human resources &amp; structure</li>
+            <li><strong>PU Dev</strong> — Coding &amp; Designing</li>
+          </ul>
+        </div>
+        <div class="discord-role-tier">
+          <h4>Administration</h4>
+          <ul>
+            <li><strong>Head Admin</strong> — Escalations, policy</li>
+            <li><strong>Admin</strong> — Day-to-day moderation</li>
+            <li><strong>Senior Mod</strong> — Chat &amp; voice coverage</li>
+          </ul>
+        </div>
+        <div class="discord-role-tier">
+          <h4>Team &amp; community</h4>
+          <ul>
+            <li><strong>Moderator</strong> — Rule enforcement</li>
+            <li><strong>Event Host</strong> — Runs scheduled events</li>
+            <li><strong>Representative</strong> — Member voice to staff</li>
+          </ul>
+        </div>
+        <div class="discord-role-tier">
+          <h4>Progression &amp; perks</h4>
+          <ul>
+            <li><strong>Booster</strong> — Server boost perks</li>
+            <li><strong>VIP / Supporter</strong> — Premium tier styling</li>
+            <li><strong>Member</strong> — Verified community access</li>
+          </ul>
+        </div>
       </div>
     </section>
   </main>
@@ -74,23 +156,24 @@
     <div class="footer-grid">
       <div class="footer-brand-col">
         <div class="footer-icon">
-          <img src="../Images/logo.png" alt="Project Underground logo" class="footer-logo">
+          <img src="/Images/logo.png" alt="Project Underground logo" class="footer-logo">
         </div>
         <p class="footer-caption">Copyright © 2026 Project Underground. All rights reserved.</p>
       </div>
       <div class="footer-link-col">
         <h4>Platforms</h4>
-        <a href="hub.html">Hub</a>
-        <a href="discord.html">Discord</a>
-        <a href="index.html#minecraft">Minecraft</a>
-        <a href="pugame.html">PU Game</a>
-        <a href="roblox.html">Roblox</a>
+        <a href="/hub.html">Hub</a>
+        <a href="/discord.html">Discord</a>
+        <a href="/minecraft.html">Minecraft</a>
+        <a href="/pugame.html">PU Game</a>
+        <a href="/roblox.html">Roblox</a>
+        <a href="/shop.html">Shop</a>
       </div>
       <div class="footer-link-col">
         <h4>Legal</h4>
-        <a href="tos.html">Terms of Service</a>
-        <a href="policy.html">Privacy Policy</a>
-        <a href="buying.html">Refund Policy</a>
+        <a href="/tos.html">Terms of Service</a>
+        <a href="/policy.html">Privacy Policy</a>
+        <a href="/buying.html">Purchase Policy</a>
       </div>
     </div>
     <div class="footer-bottom-row">
@@ -99,7 +182,7 @@
     </div>
   </footer>
 
-  <script src="../script.js"></script>
-  <script src="../sidebar-nav.js"></script>
+  <script src="/script.js"></script>
+  <script src="/sidebar-nav.js"></script>
 </body>
 </html>

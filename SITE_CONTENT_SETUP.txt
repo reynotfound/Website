@@ -1,0 +1,55 @@
+================================================================================
+PROJECT UNDERGROUND — SITE CONTENT & PLACEHOLDERS
+================================================================================
+This file explains how to replace placeholders, how the Minecraft page ties to
+your real server (including plugins you might mention in copy), and where to
+edit text across the static site.
+
+--------------------------------------------------------------------------------
+1. IMAGES & MEDIA
+--------------------------------------------------------------------------------
+• Logo: /Images/logo.png — used in header, footer, and Minecraft feature rows.
+• Minecraft “feature” rows: minecraft.html uses /Images/logo.png as a stand-in.
+  Replace each <img src="..."> with real screenshots (spawn, builds, economy UI).
+• Staff carousel: add PNGs under /Images/team/ (see script.js → teamImageBase).
+  Filenames must match the staffMembers array in script.js (e.g. sero.png).
+• Favicon: add if desired; link it in each page’s <head> (not set by default).
+
+--------------------------------------------------------------------------------
+2. MINECRAFT PAGE (minecraft.html) + LIVE STATUS
+--------------------------------------------------------------------------------
+• Status API: the script calls mcsrvstat.us for that hostname. Your Java server
+  must be reachable and queryable for counts/version to fill in.
+• Copy: rewrite intro, feature blurbs, “Quick rules teaser,” and ranks/shop text
+  to match your actual rules and season.
+
+--------------------------------------------------------------------------------
+3. DISCORD (discord.html)
+--------------------------------------------------------------------------------
+• Widget iframe: replace YOUR_SERVER_ID in the widget URL. Enable the widget in
+  Discord Server Settings → Engagement → Server Widget.
+
+--------------------------------------------------------------------------------
+4. SHOP (shop.html + shop-ui.js / shop-ui.css)
+--------------------------------------------------------------------------------
+• Cards in shop.html are placeholders. Edit titles, descriptions, and point
+  “Buy” hrefs at your checkout or Tebex / PayPal / Stripe flow when ready.
+• data-shop-category on each card drives the All / Discord / Minecraft tabs.
+• Top nav uses in-page anchors: #shop-intro and #packages.
+
+--------------------------------------------------------------------------------
+6. PU GAME (pugame.html)
+--------------------------------------------------------------------------------
+• Currently a “coming soon” page. When you launch: replace the hero copy, add
+  sections (download links, patch notes, trailers), and add matching <a href="#...">
+  links in the top nav next to the new section ids.
+
+--------------------------------------------------------------------------------
+8. NAVIGATION BEHAVIOR (summary)
+--------------------------------------------------------------------------------
+• Minecraft & Discord: header shows Shop only; the floating platform sidebar is
+  hidden on those pages. Use the logo (→ hub) or footer for other pages.
+• Hub, Roblox, PU Game, Shop: header links scroll to sections on the same page
+  where hrefs start with # (smooth scroll accounts for the fixed header).
+• Cross-page platform links: use the sidebar (where present) or footer.
+

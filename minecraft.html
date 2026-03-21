@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Project Underground Minecraft server — live status, version, players, and server IP.">
+  <meta name="description" content="Project Underground Minecraft server — join, features, and live status.">
   <title>Project Underground | Minecraft</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="../sidebar-nav.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/sidebar-nav.css">
   <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
 </head>
 <body>
@@ -20,9 +20,9 @@
   <header class="site-header">
     <nav class="main-nav">
       <div class="brand-wrap">
-        <p class="status-pill">JAVA SERVER STATUS</p>
-        <a href="index.html" class="brand-title">
-          <img src="../Images/logo.png" alt="Project Underground logo" class="site-logo">
+        <p class="status-pill">JAVA SERVER</p>
+        <a href="/hub.html" class="brand-title">
+          <img src="/Images/logo.png" alt="Project Underground logo" class="site-logo">
           <span>PROJECT UNDERGROUND</span>
         </a>
       </div>
@@ -32,48 +32,111 @@
       </button>
 
       <div class="nav-links" id="navLinks">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="shop.html" class="nav-link">Shop</a>
-        <a href="discord.html" class="nav-link">Discord</a>
-        <a href="pugame.html" class="nav-link">PU Game</a>
-        <a href="roblox.html" class="nav-link">Roblox</a>
+        <a href="/shop.html#packages" class="nav-link nav-link--emphasis">Shop</a>
+        <a href="#mc-intro" class="nav-link active">Overview</a>
+        <a href="#mc-status" class="nav-link">Live status</a>
+        <a href="#mc-features" class="nav-link">Features</a>
+        <a href="#mc-shop" class="nav-link">Ranks &amp; shop</a>
+        <a href="#mc-rules-teaser" class="nav-link">Quick rules</a>
       </div>
     </nav>
   </header>
 
   <main>
-    <section class="section hero-section reveal">
-      <p class="eyebrow">SURVIVAL // COMMUNITY // PROGRESSION</p>
-      <h1 class="hero-title glitch-target" data-text="MINECRAFT NODE">MINECRAFT NODE</h1>
-      <p class="hero-subtitle">
-        Live data is pulled from the public <span style="color: var(--cyan);">mcsrvstat.us</span> API. Player counts animate gently when values change; status refreshes every 30 seconds.
+    <section class="section reveal pu-section" id="mc-intro">
+      <p class="eyebrow">SURVIVAL · COMMUNITY · PROGRESSION</p>
+      <h1 class="hero-title" style="font-size: clamp(1.8rem, 5vw, 3rem);">Minecraft server</h1>
+      <p class="lead-copy">
+        Everything below is a template: swap images for your own screenshots (builds, spawn, events) and rewrite copy to match your gameplay rules and season.
       </p>
-      <div class="hero-actions">
-        <a href="shop.html" class="btn btn-primary">Rank upgrades</a>
-        <a href="index.html" class="btn">Home</a>
+      <p class="lead-copy" style="margin-top: 8px;">
+        <strong style="color: var(--text-main);">Shop &amp; ranks</strong> — buying happens on the <a href="/shop.html#packages" style="color: var(--cyan);">shop</a>; this page is for server info, status, and rules. Use the <a href="#mc-shop" style="color: var(--cyan);">Ranks &amp; shop</a> section below for a direct jump.
+      </p>
+    </section>
+
+    <section class="section reveal pu-section" id="mc-status">
+      <h2>Live status</h2>
+      <div class="minecraft-panel card" data-pu-mc-live data-mc-host="projectunderground.falixsrv.me">
+        <div class="mc-row"><span class="mc-label">Server Status</span><span class="mc-value" data-mc-status>…</span></div>
+        <div class="mc-row"><span class="mc-label">Version</span><span class="mc-value" data-mc-version>—</span></div>
+        <div class="mc-row"><span class="mc-label">Players Online</span><span class="mc-value" data-mc-players>— / —</span></div>
+        <p class="pu-mc-teaser-note">Address: <span class="mc-host-display" data-mc-host-label></span></p>
+        <div class="mc-actions">
+          <button type="button" class="btn" data-mc-copy-ip>Copy IP</button>
+          <a href="/shop.html" class="btn btn-primary">Ranks &amp; shop</a>
+        </div>
       </div>
     </section>
 
-    <section class="section reveal">
-      <h2>Server panel</h2>
-      <p class="lead-copy">Change the hostname via <code style="color: var(--text-soft);">data-mc-host</code> on the root element if your address differs.</p>
-      <div class="minecraft-panel card" data-pu-mc-live data-mc-host="play.projectunderground.net">
-        <div class="mc-row">
-          <span class="mc-label">Server Status</span>
-          <span class="mc-value" data-mc-status>…</span>
+    <section class="section reveal pu-section" id="mc-features">
+      <h2>What you can do here</h2>
+      <p class="lead-copy">Image + text rows—replace <code style="color: var(--cyan);">/Images/logo.png</code> with real screenshots when you have them.</p>
+
+      <div class="pu-split">
+        <div class="pu-split-media">
+          <img src="/Images/logo.png" alt="Replace with spawn or hub screenshot">
         </div>
-        <div class="mc-row">
-          <span class="mc-label">Version</span>
-          <span class="mc-value" data-mc-version>—</span>
+        <div class="pu-split-copy">
+          <h3>Spawn &amp; hub</h3>
+          <p>
+            Meet up at spawn, read server rules on-site, and jump into warps or portals to the main world. Staff keep the hub clean and updated so new players always know where to go.
+          </p>
         </div>
-        <div class="mc-row">
-          <span class="mc-label">Players Online</span>
-          <span class="mc-value" data-mc-players>— / —</span>
+      </div>
+
+      <div class="pu-split pu-split--reverse">
+        <div class="pu-split-media">
+          <img src="/Images/logo.png" alt="Replace with build or base screenshot">
         </div>
-        <p class="pu-mc-teaser-note">Address: <span class="mc-host-display" data-mc-host-label>play.projectunderground.net</span></p>
-        <div class="mc-actions">
-          <button type="button" class="btn" data-mc-copy-ip>Copy IP</button>
+        <div class="pu-split-copy">
+          <h3>Build &amp; explore</h3>
+          <p>
+            Claim land, collaborate on bases, and show off in community build zones. Respect others’ claims and keep the map readable—griefing and theft are handled per your published rules.
+          </p>
         </div>
+      </div>
+
+      <div class="pu-split">
+        <div class="pu-split-media">
+          <img src="/Images/logo.png" alt="Replace with economy or market screenshot">
+        </div>
+        <div class="pu-split-copy">
+          <h3>Economy &amp; progression</h3>
+          <p>
+            Earn through jobs, shops, or events—describe your balance philosophy here (inflation control, rank perks, crate keys). Tie progression to fair play, not pay-to-win, unless your design says otherwise.
+          </p>
+        </div>
+      </div>
+
+      <div class="pu-split pu-split--reverse">
+        <div class="pu-split-media">
+          <img src="/Images/logo.png" alt="Replace with event or PvP screenshot">
+        </div>
+        <div class="pu-split-copy">
+          <h3>Events &amp; PvP</h3>
+          <p>
+            Seasonal competitions, minigames, or optional PvP arenas—list what runs weekly or monthly. Cross-post times in <a href="/discord.html" style="color: var(--cyan);">Discord</a> so both platforms stay in sync.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal pu-section" id="mc-shop">
+      <h2>Ranks &amp; shop</h2>
+      <p class="lead-copy">
+        All paid packages—Minecraft ranks, keys, and any Discord styling—are listed on the shop. You stay on this page for IP, version, and gameplay; when you are ready to purchase, open the shop and filter by <strong>Minecraft</strong> so you only see in-game products.
+      </p>
+      <div class="hero-actions" style="margin-top: 4px;">
+        <a href="/shop.html#packages" class="btn btn-primary">Open Minecraft packages</a>
+        <a href="/discord.html" class="btn">Discord &amp; support</a>
+      </div>
+    </section>
+
+    <section class="section reveal pu-section" id="mc-rules-teaser">
+      <h2>Quick rules teaser</h2>
+      <div class="card">
+        <p style="margin: 0 0 12px;">No hacked clients, no duping, no harassment. Full rules live in Discord and in your <a href="/tos.html" style="color: var(--cyan);">Terms of Service</a>.</p>
+        <a class="btn" href="/discord.html">Discord rules &amp; support</a>
       </div>
     </section>
   </main>
@@ -82,23 +145,24 @@
     <div class="footer-grid">
       <div class="footer-brand-col">
         <div class="footer-icon">
-          <img src="../Images/logo.png" alt="Project Underground logo" class="footer-logo">
+          <img src="/Images/logo.png" alt="Project Underground logo" class="footer-logo">
         </div>
         <p class="footer-caption">Copyright © 2026 Project Underground. All rights reserved.</p>
       </div>
       <div class="footer-link-col">
         <h4>Platforms</h4>
-        <a href="hub.html">Hub</a>
-        <a href="discord.html">Discord</a>
-        <a href="index.html#minecraft">Minecraft</a>
-        <a href="pugame.html">PU Game</a>
-        <a href="roblox.html">Roblox</a>
+        <a href="/hub.html">Hub</a>
+        <a href="/discord.html">Discord</a>
+        <a href="/minecraft.html">Minecraft</a>
+        <a href="/pugame.html">PU Game</a>
+        <a href="/roblox.html">Roblox</a>
+        <a href="/shop.html">Shop</a>
       </div>
       <div class="footer-link-col">
         <h4>Legal</h4>
-        <a href="tos.html">Terms of Service</a>
-        <a href="policy.html">Privacy Policy</a>
-        <a href="buying.html">Refund Policy</a>
+        <a href="/tos.html">Terms of Service</a>
+        <a href="/policy.html">Privacy Policy</a>
+        <a href="/buying.html">Purchase Policy</a>
       </div>
     </div>
     <div class="footer-bottom-row">
@@ -107,8 +171,8 @@
     </div>
   </footer>
 
-  <script src="../script.js"></script>
-  <script src="../sidebar-nav.js"></script>
-  <script src="../minecraft-status.js"></script>
+  <script src="/script.js"></script>
+  <script src="/sidebar-nav.js"></script>
+  <script src="/minecraft-status.js"></script>
 </body>
 </html>
