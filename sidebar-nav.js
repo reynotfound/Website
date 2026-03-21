@@ -9,7 +9,6 @@
     { href: "/minecraft.html", label: "Minecraft", icon: "⛏" },
     { href: "/pugame.html", label: "PU Game", icon: "🎮" },
     { href: "/roblox.html", label: "Roblox", icon: "◉" },
-    { href: "/buying.html", label: "Purchase Policy", icon: "🧾" },
   ];
 
   function currentPageFilename() {

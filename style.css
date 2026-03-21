@@ -584,8 +584,9 @@ h3 {
   margin: 14px auto 32px;
   padding: 18px;
   border-radius: 14px;
-  border: 1px solid rgba(141, 75, 255, 0.3);
-  background: rgba(10, 10, 14, 0.68);
+  border: 1px solid rgba(141, 75, 255, 0.18);
+  border-top: 1px solid rgba(0, 245, 255, 0.32);
+  background: rgba(10, 10, 14, 0.2);
   backdrop-filter: blur(12px);
 }
 
@@ -596,20 +597,25 @@ h3 {
 }
 
 .footer-icon {
-  width: 54px;
-  height: 54px;
-  border-radius: 12px;
+  width: 82px;
+  height: 82px;
+  border-radius: 16px;
   display: grid;
   place-items: center;
-  background: rgba(141, 75, 255, 0.16);
-  border: 1px solid rgba(141, 75, 255, 0.36);
+  margin: 0 auto;
+  background: rgba(141, 75, 255, 0.12);
+  border: 1px solid rgba(141, 75, 255, 0.3);
   font-size: 1.55rem;
 }
 
 .footer-logo {
-  width: 34px;
-  height: 34px;
+  width: 58px;
+  height: 58px;
   object-fit: contain;
+}
+
+.footer-brand-col {
+  text-align: center;
 }
 
 .footer-caption {
@@ -618,6 +624,7 @@ h3 {
   font-size: 0.92rem;
   font-family: Rajdhani, sans-serif;
   line-height: 1.5;
+  text-align: center;
 }
 
 .footer-link-col {
@@ -725,6 +732,16 @@ body:not(:has(> main)) .section.hero .hero-copy.large-copy {
 
   .footer-grid {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .site-footer {
+    width: min(96vw, 560px);
+    padding: 14px;
+  }
+
+  .footer-link-col {
+    align-items: center;
   }
 }
 

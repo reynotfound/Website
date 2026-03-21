@@ -236,45 +236,39 @@ safeRun("particles", initParticlesBackground);
 
 function initTeamCarousel() {
   const staffMembers = [
-    { name: "Sero", role: "Owner", image: "sero.png", bio: "Leads vision, strategic direction, and top-level quality across all community systems." },
-    { name: "Pooda", role: "Co Owner", image: "pooda.png", bio: "Handles moderation operations, structure updates, and platform stability." },
-    { name: "Keovo", role: "HR", image: "keovo.png", bio: "Runs engagement, events, and member experience improvements." },
+    { name: "Sero", role: "Owner", image: "sero.png", bio: "Leads overall vision, direction, and ensures the highest standards across the community." },
+    { name: "Pooda", role: "Co Owner", image: "pooda.png", bio: "Supports leadership, oversees operations, and helps maintain stability and growth." },
+    { name: "Keovo", role: "HR", image: "keovo.png", bio: "Manages staff relations, recruitment, and ensures a positive team environment." },
     {
       name: "Rey",
       role: "PU Dev",
       image: "rey.png",
-      bio: "Builds and maintains site tooling, integrations, and quality-of-life features so the hub stays fast, safe, and easy to use."
+      bio: "Develops, maintains, and improves custom features, systems, and server functionality."
     },
     {
       name: "James",
       role: "Head Admin",
       image: "james.png",
-      bio: "Coordinates admin coverage, escalations, and day-to-day enforcement so rules stay consistent and members get fair outcomes."
+      bio: "Oversees admin team, enforces rules, and ensures smooth daily operations."
     },
     {
       name: "Solana",
       role: "Head Admin",
       image: "lana.png",
-      bio: "Oversees staff workflows, training, and internal standards to keep moderation calm, documented, and aligned with leadership."
+      bio: "Oversees admin team, enforces rules, and ensures smooth daily operations."
     },
     {
       name: "Thorne",
       role: "Admin",
       image: "thorne.png",
-      bio: "Handles in-server support, rule guidance, and incident response with a focus on clarity and de-escalation."
+      bio: "Handles moderation, resolves issues, and assists members with support needs."
     },
     {
       name: "Webbslie",
-      role: "Senior Moderator",
+      role: "Admin",
       image: "webbslie.png",
-      bio: "Patrols chat and voice spaces, catches policy drift early, and helps newer moderators level up through feedback and example."
+      bio: "Handles moderation, resolves issues, and assists members with support needs."
     },
-    {
-      name: "journey",
-      role: "Community Representative",
-      image: "journey.png",
-      bio: "Brings member perspective into planning, surfaces feedback constructively, and helps bridge gaps between staff and the wider community."
-    }
   ];
   const perView = window.innerWidth < 700 ? 1 : window.innerWidth < 980 ? 2 : 3;
   const track = document.getElementById("teamTrack");
