@@ -9,6 +9,10 @@
   <script>
     location.replace("/hub.html" + (location.hash || ""));
   </script>
+  <script>
+    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body style="margin:0;background:#050505;color:#bcc4df;font-family:system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;">
   <p>Redirecting to <a href="/hub.html" style="color:#00f5ff;">hub</a>…</p>
